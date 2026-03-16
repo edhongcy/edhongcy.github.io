@@ -1,0 +1,13 @@
+services:
+  rvc:
+    image: edhongcy/rvc:2.2.231006 
+    volumes:
+      - ${SHARE_FOLDER}/rvc/weights:/app/assets/weights
+      - ${SHARE_FOLDER}/rvc/opt:/app/opt
+      - ${SHARE_FOLDER}/rvc/dataset:/app/dataset # you can use this folder in order to provide your dataset for model training
+    ports:
+      - ${HTTP_PORT}:7865
+    deploy:
+      resources:
+        reservations:
+          devices: []

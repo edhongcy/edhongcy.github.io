@@ -1,0 +1,21 @@
+services:
+  anythingllm:
+    image: mintplexlabs/anythingllm:1.8.2
+    environment:
+      - STORAGE_DIR=/app/server/storage
+    volumes:
+      - ${SHARE_FOLDER}/anythingllm/server/storage:/app/server/storage
+      - ${SHARE_FOLDER}/anythingllm/collector/hotdir/:/app/collector/hotdir
+      - ${SHARE_FOLDER}/anythingllm/collector/outputs/:/app/collector/outputs
+    ports:
+      - ${HTTP_PORT}:3001
+    networks:
+      - ai-net
+    cap_add:
+      - SYS_ADMIN
+    restart: unless-stopped
+
+networks:
+  ai-net:
+    name: ai-network
+    driver: bridge

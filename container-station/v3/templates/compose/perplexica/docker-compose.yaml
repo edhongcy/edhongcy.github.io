@@ -1,0 +1,19 @@
+services:
+  perplexica:
+    image: itzcrazykns1337/perplexica:v1.12.0
+    ports:
+      - ${HTTP_PORT}:3000
+    networks:
+      - ai-net
+    volumes:
+      - ${SHARE_FOLDER}/perplexica/data:/home/perplexica/data
+    restart: unless-stopped
+
+volumes:
+  data:
+    name: 'perplexica-data'
+
+networks:
+  ai-net:
+    name: ai-network
+    driver: bridge

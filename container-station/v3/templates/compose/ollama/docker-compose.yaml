@@ -1,0 +1,39 @@
+services:
+  ollama:
+    image: ollama/ollama:0.9.0
+    volumes:
+      - ollama:/root/.ollama
+    restart: unless-stopped
+    environment:
+      - OLLAMA_SCHED_SPREAD=1
+    # ollama defaults to port 11434, but you can change it if needed
+    # ports:
+    #   - 11434:11434
+    networks:
+      qnet-network:
+        ipv4_address: "${QNET_STATIC_IP}"
+      ai-net: {}
+    deploy:
+      resources:
+        reservations:
+          devices: []
+
+volumes:
+  ollama:
+
+networks:
+  qnet-network:
+    driver_opts:
+      iface: ${QNET_INTERFACE}
+    driver: qnet
+    ipam:
+      driver: qnet
+      options:
+        iface: ${QNET_INTERFACE}
+      config:
+        - subnet: ${QNET_SUBNET}
+          gateway: ${QNET_GATEWAY}
+
+  ai-net:
+    name: ai-network
+    driver: bridge

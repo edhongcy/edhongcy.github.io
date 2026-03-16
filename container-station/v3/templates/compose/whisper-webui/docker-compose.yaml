@@ -1,0 +1,15 @@
+services:
+  whisper-webui:
+    image: jhj0517/whisper-webui:v1.0.7
+    volumes:
+      - ${SHARE_FOLDER}/whisper-webui/models:/Whisper-WebUI/models
+      - ${SHARE_FOLDER}/whisper-webui/outputs:/Whisper-WebUI/outputs
+    ports:
+      - ${HTTP_PORT}:7860
+    stdin_open: true
+    tty: true
+    entrypoint: ["python", "app.py", "--server_port", "7860", "--server_name", "0.0.0.0",]
+    deploy:
+      resources:
+        reservations:
+          devices: []

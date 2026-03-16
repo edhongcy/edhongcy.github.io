@@ -1,0 +1,13 @@
+services:
+  tabby:
+    image: registry.tabbyml.com/tabbyml/tabby:0.32.0
+    restart: always
+    volumes:
+      - ${SHARE_FOLDER}/tabby/data:/data
+    command: serve --model StarCoder2-3B --chat-model Qwen2.5-Coder-1.5B-Instruct --device cuda
+    ports:
+      - ${HTTP_PORT}:8080
+    deploy:
+      resources:
+        reservations:
+          devices: []

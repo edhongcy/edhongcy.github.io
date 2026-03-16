@@ -1,0 +1,33 @@
+services:
+  n8n:
+    image: n8nio/n8n:1.117.3
+    restart: always
+    networks:
+      qnet-network:
+        ipv4_address: ${QNET_STATIC_IP}
+    environment:
+      - N8N_HOST=${QNET_STATIC_IP}
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - NODE_ENV=production
+      - WEBHOOK_URL=http://${QNET_STATIC_IP}:5678
+      - N8N_SECURE_COOKIE=false
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ${SHARE_FOLDER}/n8n/local-files:/files
+
+networks:
+  qnet-network:
+    driver_opts:
+      iface: ${QNET_INTERFACE}
+    driver: qnet
+    ipam:
+      driver: qnet
+      options:
+        iface: ${QNET_INTERFACE}
+      config:
+        - subnet: ${QNET_SUBNET}
+          gateway: ${QNET_GATEWAY}
+
+volumes:
+  n8n_data:

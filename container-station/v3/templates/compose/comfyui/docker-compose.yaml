@@ -1,0 +1,15 @@
+services:
+  comfyui:
+    image: yanwk/comfyui-boot:cu128-megapak-20260119
+    stdin_open: true
+    tty: true
+    environment:
+      - CLI_ARGS=--disable-xformers
+    ports:
+        - ${HTTP_PORT}:8188
+    volumes:
+        - ${SHARE_FOLDER}/ComfyUI:/root
+    deploy:
+      resources:
+        reservations:
+          devices: []

@@ -1,0 +1,31 @@
+services:
+  unifi:
+    image: jacobalberty/unifi:v10.0.162
+    restart: unless-stopped
+    volumes:
+      - ${SHARE_FOLDER}/unifi/data:/unifi
+    networks:
+      qnet-network:
+        ipv4_address: "${QNET_STATIC_IP}"
+    # ports:
+    #   - 3478:3478/udp
+    #   - 10001:10001/udp
+    #   - 18080:8080
+    #   - 8443:8443
+    #   - 1900:1900/udp
+    #   - 8843:8843
+    #   - 8880:8880
+    #   - 6789:6789
+
+networks:
+  qnet-network:
+    driver_opts:
+      iface: ${QNET_INTERFACE}
+    driver: qnet
+    ipam:
+      driver: qnet
+      options:
+        iface: ${QNET_INTERFACE}
+      config:
+        - subnet: ${QNET_SUBNET}
+          gateway: ${QNET_GATEWAY}

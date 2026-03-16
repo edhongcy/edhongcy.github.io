@@ -1,0 +1,850 @@
+{
+  "version": "2",
+  "templates": [
+    {
+      "type": 3,
+      "title": "vLLM",
+      "sub_title": "0.16.0",
+      "description": "A high-throughput and memory-efficient inference engine for LLMs, providing an OpenAI-compatible API server for deploying and serving models from Hugging Face.",
+      "name": "compose-vllm",
+      "version": "0.16.0",
+      "location": "https://github.com/vllm-project/vllm",
+      "platform": "linux/amd64",
+      "coming_soon": true,
+      "categories": [
+        "llmInference"
+      ],
+      "composefile": "/container-station/v3/templates/compose/vllm/docker-compose.yaml",
+      "env": [
+        {
+          "name": "SHARE_FOLDER",
+          "label": "Share folder",
+          "description": "Select share folder for vLLM output.",
+          "folder": true
+        }
+      ],
+      "network_setting": {
+        "mode": "bridge",
+        "static_ip": true
+      },
+      "gpu_setting": {
+        "driver": "nvidia",
+        "capabilities": ["gpu"],
+        "gpu_selector": "multiple"
+      },
+      "mounts": [
+        {
+          "env_name": "SHARE_FOLDER",
+          "owner_uid": 1001,
+          "owner_gid": 1001,
+          "permissions": "rwx"
+        }
+      ],
+      "requirements": {
+        "os": [
+          "QTS", 
+          "QTS_HERO"
+        ],
+        "cs_version": "3.2.0"
+      }
+    },
+    {
+      "type": 3,
+      "title": "Ollama",
+      "sub_title": "0.9.0",
+      "description": "Ollama is an open-source tool that runs large language models (LLMs) directly on a local machine. This makes it particularly appealing to AI developers, researchers, and businesses concerned with data control and privacy.",
+      "name": "compose-ollama",
+      "version": "0.9.0",
+      "logo": "/container-station/v3/templates/icon/ollama.png",
+      "location": "https://hub.docker.com/r/ollama/ollama",
+      "platform": "linux/amd64",
+      "categories": [
+        "llmInference"
+      ],
+      "composefile": "/container-station/v3/templates/compose/ollama/docker-compose.yaml",
+      "network_setting": {
+        "mode": "bridge",
+        "static_ip": true
+      },
+      "gpu_setting": {
+        "driver": "nvidia",
+        "capabilities": ["gpu"],
+        "gpu_selector": "multiple"
+      },
+      "requirements": {
+        "os": [
+          "QTS", 
+          "QTS_HERO"
+        ],
+        "cs_version": "3.1.3"
+      }
+    },
+    {
+      "type": 3,
+      "title": "Anything LLM",
+      "sub_title": "1.8.2",
+      "description": "Anything LLM is a lightweight solution that enables AI-powered interaction with your own documents. It supports local storage, flexible document processing, and intelligent search using large language models.",
+      "name": "compose-anything-llm",
+      "version": "1.8.2",
+      "logo": "/container-station/v3/templates/icon/anythingllm.png",
+      "location": "https://hub.docker.com/r/mintplexlabs/anythingllm",
+      "platform": "linux/amd64",
+      "categories": [
+        "conversationalAI"
+      ],
+      "composefile": "/container-station/v3/templates/compose/anything-llm/docker-compose.yaml",
+      "env": [
+        {
+          "name": "HTTP_PORT",
+          "label": "HTTP port (optional)",
+          "description": "HTTP web port for Anything LLM Application.",
+          "port": true
+        },
+        {
+          "name": "SHARE_FOLDER",
+          "label": "Share folder",
+          "description": "Select share folder for Anything LLM output.",
+          "folder": true
+        }
+      ],
+      "default_web_port": {
+          "service": "anythingllm",
+          "container_port": 3001
+      },
+      "mounts": [
+        {
+          "env_name": "SHARE_FOLDER",
+          "owner_uid": 1000,
+          "owner_gid": 1000,
+          "permissions": "rwx"
+        }
+      ],
+      "notice": "Ensure to enter different numbers for HTTP port.",
+      "requirements": {
+        "os": [
+          "QTS",
+          "QTS_HERO"
+        ],
+        "cs_version": "3.1.3"
+      }
+    },
+    {
+      "type": 3,
+      "title": "Anything LLM",
+      "sub_title": "1.8.2",
+      "description": "Anything LLM is a lightweight solution that enables AI-powered interaction with your own documents. It supports local storage, flexible document processing, and intelligent search using large language models.",
+      "name": "compose-anything-llm",
+      "version": "1.8.2",
+      "logo": "/container-station/v3/templates/icon/anythingllm.png",
+      "location": "https://hub.docker.com/r/mintplexlabs/anythingllm",
+      "platform": "linux/arm64",
+      "categories": [
+        "conversationalAI"
+      ],
+      "composefile": "/container-station/v3/templates/compose/anything-llm/docker-compose.yaml",
+      "env": [
+        {
+          "name": "HTTP_PORT",
+          "label": "HTTP port (optional)",
+          "description": "HTTP web port for Anything LLM Application.",
+          "port": true
+        },
+        {
+          "name": "SHARE_FOLDER",
+          "label": "Share folder",
+          "description": "Select share folder for Anything LLM output.",
+          "folder": true
+        }
+      ],
+      "default_web_port": {
+          "service": "anythingllm",
+          "container_port": 3001
+      },
+      "mounts": [
+        {
+          "env_name": "SHARE_FOLDER",
+          "owner_uid": 1000,
+          "owner_gid": 1000,
+          "permissions": "rwx"
+        }
+      ],
+      "notice": "Ensure to enter different numbers for HTTP port.",
+      "requirements": {
+        "os": [
+          "QTS",
+          "QTS_HERO"
+        ],
+        "cs_version": "3.1.3"
+      }
+    },
+    {
+      "type": 3,
+      "title": "Open WebUI",
+      "sub_title": "0.6.14",
+      "description": "Open WebUI is a lightweight, open-source interface for interacting with large language models locally or remotely.",
+      "name": "compose-open-webui",
+      "version": "0.6.14",
+      "logo": "/container-station/v3/templates/icon/open-webui.png",
+      "location": "https://github.com/open-webui/open-webui",
+      "platform": "linux/amd64",
+      "categories": [
+        "conversationalAI"
+      ],
+      "composefile": "/container-station/v3/templates/compose/open-webui/docker-compose.yaml",
+      "env": [
+        {
+          "name": "HTTP_PORT",
+          "label": "HTTP port (optional)",
+          "description": "HTTP web port for Open WebUI Application.",
+          "port": true
+        }
+      ],
+      "default_web_port": {
+        "service": "open-webui",
+        "container_port": 8080
+      },
+      "notice": "Ensure to enter different numbers for HTTP port.",
+      "requirements": {
+        "os": [
+          "QTS",
+          "QTS_HERO"
+        ],
+        "cs_version": "3.1.3"
+      }
+    },
+    {
+      "type": 3,
+      "title": "Open WebUI",
+      "sub_title": "0.6.14",
+      "description": "Open WebUI is a lightweight, open-source interface for interacting with large language models locally or remotely.",
+      "name": "compose-open-webui",
+      "version": "0.6.14",
+      "logo": "/container-station/v3/templates/icon/open-webui.png",
+      "location": "https://github.com/open-webui/open-webui",
+      "platform": "linux/arm64",
+      "categories": [
+        "conversationalAI"
+      ],
+      "composefile": "/container-station/v3/templates/compose/open-webui/docker-compose.yaml",
+      "env": [
+        {
+          "name": "HTTP_PORT",
+          "label": "HTTP port (optional)",
+          "description": "HTTP web port for Open WebUI Application.",
+          "port": true
+        }
+      ],
+      "default_web_port": {
+        "service": "open-webui",
+        "container_port": 8080
+      },
+      "notice": "Ensure to enter different numbers for HTTP port.",
+      "requirements": {
+        "os": [
+          "QTS",
+          "QTS_HERO"
+        ],
+        "cs_version": "3.1.3"
+      }
+    },
+    {
+      "type": 3,
+      "title": "Stable Diffusion",
+      "sub_title": "1.10.1",
+      "description": "A browser interface based on Gradio library for Stable Diffusion.",
+      "name": "compose-stable-diffusion-webui",
+      "version": "1.10.1",
+      "logo": "/container-station/v3/templates/icon/stable-diffusion.png",
+      "location": "https://github.com/jim60105/docker-stable-diffusion-webui/tree/master",
+      "platform": "linux/amd64",
+      "categories": [
+        "visualAI"
+      ],
+      "composefile": "/container-station/v3/templates/compose/stable-diffusion-webui/docker-compose.yaml",
+      "env": [
+        {
+          "name": "HTTP_PORT",
+          "label": "HTTP port (optional)",
+          "description": "HTTP web port for Stable Diffusion Application.",
+          "port": true
+        },
+        {
+          "name": "SHARE_FOLDER",
+          "label": "Share folder",
+          "description": "Select share folder for Stable Diffusion output.",
+          "folder": true
+        }
+      ],
+      "gpu_setting": {
+        "driver": "nvidia",
+        "capabilities": ["gpu"],
+        "gpu_selector": "single",
+        "gpu_vram": {
+          "high": "--opt-sdp-attention",
+          "medium": "--medvram",
+          "low": "--lowvram"
+        }
+      },
+      "mounts": [
+        {
+          "env_name": "SHARE_FOLDER",
+          "owner_uid": 1000,
+          "owner_gid": 1000,
+          "permissions": "rwx"
+        }
+      ],
+      "default_web_port": {
+        "service": "stable-diffusion-webui",
+        "container_port": 7860
+      },
+      "notice": "Ensure to enter different numbers for HTTP port.",
+      "requirements": {
+        "os": [
+          "QTS",
+          "QTS_HERO"
+        ],
+        "cs_version": "3.1.3"
+      }
+    },
+    {
+      "type": 3,
+      "title": "OpenAI Whisper",
+      "sub_title": "1.0.7",
+      "description": "OpenAI Whisper is a powerful open-source ASR system from OpenAI, highly accurate for transcribing diverse audio into text and capable of multilingual translation.",
+      "name": "compose-whisper-webui",
+      "version": "1.0.7",
+      "logo": "/container-station/v3/templates/icon/whisper.png",
+      "location": "https://hub.docker.com/r/jhj0517/whisper-webui",
+      "platform": "linux/amd64",
+      "categories": [
+        "speechAI"
+      ],
+      "composefile": "/container-station/v3/templates/compose/whisper-webui/docker-compose.yaml",
+      "env": [
+        {
+          "name": "HTTP_PORT",
+          "label": "HTTP port (optional)",
+          "description": "HTTP web port for OpenAI Whisper Application.",
+          "port": true
+        },
+        {
+          "name": "SHARE_FOLDER",
+          "label": "Share folder",
+          "description": "Select share folder for OpenAI Whisper output.",
+          "folder": true
+        }
+      ],
+      "gpu_setting": {
+        "driver": "nvidia",
+        "capabilities": ["gpu"],
+        "gpu_selector": "single"
+      },
+      "default_web_port": {
+        "service": "whisper-webui",
+        "container_port": 7860
+      },
+      "mounts": [
+        {
+          "env_name": "SHARE_FOLDER",
+          "owner_uid": 1000,
+          "owner_gid": 1000,
+          "permissions": "rwx"
+        }
+      ],
+      "notice": "Ensure to enter different numbers for HTTP port.",
+      "requirements": {
+        "os": [
+          "QTS",
+          "QTS_HERO"
+        ],
+        "cs_version": "3.1.3"
+      }
+    },
+    {
+      "type": 3,
+      "title": "3x3cut0r",
+      "description": "Query your documents privately using local AI models, ensuring your data never leaves your device.",
+      "name": "compose-3x3cut0r",
+      "platform": "linux/amd64",
+      "coming_soon": true,
+      "categories": [
+        "conversationalAI"
+      ],
+      "requirements": {
+        "os": [
+          "QTS",
+          "QTS_HERO"
+        ],
+        "cs_version": "3.1.3"
+      }
+    },
+    {
+      "type": 3,
+      "title": "Comfyui",
+      "sub_title": "cu128-megapak",
+      "description": "A powerful, node-based visual interface for efficient and precise AI image generation.",
+      "name": "compose-comfyui",
+      "version": "cu128-megapak-20260119",
+      "logo": "/container-station/v3/templates/icon/comfyui.png",
+      "location": "https://hub.docker.com/r/yanwk/comfyui-boot",
+      "platform": "linux/amd64",
+      "categories": [
+        "visualAI"
+      ],
+      "composefile": "/container-station/v3/templates/compose/comfyui/docker-compose.yaml",
+      "env": [
+        {
+          "name": "HTTP_PORT",
+          "label": "HTTP port (optional)",
+          "description": "HTTP web port for Comfyui Application.",
+          "port": true
+        },
+        {
+          "name": "SHARE_FOLDER",
+          "label": "Share folder",
+          "description": "Select share folder for Comfyui output.",
+          "folder": true
+        }
+      ],
+      "gpu_setting": {
+        "driver": "nvidia",
+        "capabilities": ["gpu"],
+        "gpu_selector": "single"
+      },
+      "default_web_port": {
+          "service": "comfyui",
+          "container_port": 8188
+      },
+      "mounts": [
+        {
+          "env_name": "SHARE_FOLDER",
+          "owner_uid": 1000,
+          "owner_gid": 1000,
+          "permissions": "rwx"
+        }
+      ],
+      "notice": "Ensure to enter different numbers for HTTP port.",
+      "requirements": {
+        "os": [
+          "QTS",
+          "QTS_HERO"
+        ],
+        "cs_version": "3.1.3"
+      }
+    },
+    {
+      "type": 3,
+      "title": "ClaraVerse",
+      "description": "Your integrated, privacy-focused local AI workspace for running, developing, and experimenting with AI.",
+      "name": "compose-claraverse",
+      "logo": "/container-station/v3/templates/icon/claraverse.png",
+      "platform": "linux/amd64",
+      "coming_soon": true,
+      "categories": [
+        "workflow"
+      ],
+      "requirements": {
+        "os": [
+          "QTS",
+          "QTS_HERO"
+        ],
+        "cs_version": "3.1.3"
+      }
+    },
+    {
+      "type": 3,
+      "title": "n8n",
+      "sub_title": "1.117.3",
+      "description": "Automate workflows and seamlessly integrate tasks across various applications and services.",
+      "name": "compose-n8n",
+      "version": "1.117.3",
+      "logo": "/container-station/v3/templates/icon/n8n.png",
+      "location": "https://hub.docker.com/r/n8nio/n8n",
+      "platform": "linux/amd64",
+      "categories": [
+        "workflow"
+      ],
+      "composefile": "/container-station/v3/templates/compose/n8n/docker-compose.yaml",
+      "env": [
+        {
+          "name": "SHARE_FOLDER",
+          "label": "Share folder",
+          "description": "Select share folder for n8n output.",
+          "folder": true
+        }
+      ],
+      "mounts": [
+        {
+          "env_name": "SHARE_FOLDER",
+          "owner_uid": 1000,
+          "owner_gid": 1000,
+          "permissions": "rwx"
+        }
+      ],
+      "network_setting": {
+        "mode": "bridge",
+        "static_ip": true
+      },
+      "default_web_port": {
+        "service": "n8n",
+        "container_port": 5678
+      },
+      "requirements": {
+        "os": [
+          "QTS",
+          "QTS_HERO"
+        ],
+        "cs_version": "3.1.3"
+      }
+    },
+    {
+      "type": 3,
+      "title": "Llama Factory",
+      "sub_title": "0.9.4",
+      "description": "Fine-tune and customize Large Language Models to adapt them for your specific tasks and datasets.",
+      "name": "compose-llama-factory",
+      "version": "0.9.4",
+      "logo": "/container-station/v3/templates/icon/llama-factory.png",
+      "location": "https://github.com/hiyouga/LLaMA-Factory/tree/main",
+      "platform": "linux/amd64",
+      "categories": [
+        "llmCustom"
+      ],
+      "composefile": "/container-station/v3/templates/compose/llama-factory/docker-compose.yaml",
+      "env": [
+        {
+          "name": "HTTP_PORT",
+          "label": "HTTP port (optional)",
+          "description": "HTTP web port for Llama Factory Application.",
+          "port": true
+        },
+        {
+          "name": "SHARE_FOLDER",
+          "label": "Share folder",
+          "description": "Select share folder for Llama Factory output.",
+          "folder": true
+        }
+      ],
+      "gpu_setting": {
+        "driver": "nvidia",
+        "capabilities": ["gpu"],
+        "gpu_selector": "multiple"
+      },
+      "default_web_port": {
+        "service": "llamafactory",
+        "container_port": 7860
+      },
+      "mounts": [
+        {
+          "env_name": "SHARE_FOLDER",
+          "owner_uid": 1000,
+          "owner_gid": 1000,
+          "permissions": "rwx"
+        }
+      ],
+      "notice": "Ensure to enter different numbers for HTTP port.",
+      "requirements": {
+        "os": [
+          "QTS",
+          "QTS_HERO"
+        ],
+        "cs_version": "3.1.3"
+      }
+    },
+    {
+      "type": 3,
+      "title": "Immich",
+      "sub_title": "2.5.2",
+      "description": "A self-hosted photo and video management platform with AI features including facial recognition, object detection, and smart album organization.",
+      "name": "compose-immich",
+      "version": "2.5.2",
+      "location": "https://github.com/immich-app/immich",
+      "platform": "linux/amd64",
+      "categories": [
+        "visualAI"
+      ],
+      "composefile": "/container-station/v3/templates/compose/immich/docker-compose.yaml",
+      "env": [
+        {
+          "name": "HTTP_PORT",
+          "label": "HTTP port (optional)",
+          "description": "HTTP web port for Immich Application.",
+          "port": true
+        },
+        {
+          "name": "SHARE_FOLDER",
+          "label": "Share folder",
+          "description": "Select share folder for Immich output.",
+          "folder": true
+        }
+      ],
+      "gpu_setting": {
+        "driver": "nvidia",
+        "capabilities": ["gpu"],
+        "gpu_selector": "multiple"
+      },
+      "default_web_port": {
+        "service": "immich-server",
+        "container_port": 2283
+      },
+      "mounts": [
+        {
+          "env_name": "SHARE_FOLDER",
+          "owner_uid": 1000,
+          "owner_gid": 1000,
+          "permissions": "rwx"
+        }
+      ],
+      "notice": "Ensure to enter different numbers for HTTP port.",
+      "requirements": {
+        "os": [
+          "QTS",
+          "QTS_HERO"
+        ],
+        "cs_version": "3.1.4"
+      }
+    },
+    {
+      "type": 3,
+      "title": "Perplexica",
+      "sub_title": "1.12.0",
+      "description": "A privacy-focused open-source AI search engine that combines internet knowledge with local LLMs to deliver accurate answers with cited sources.",
+      "name": "compose-perplexica",
+      "version": "1.12.0",
+      "location": "https://hub.docker.com/r/itzcrazykns1337/perplexica",
+      "platform": "linux/arm64",
+      "categories": [
+        "conversationalAI"
+      ],
+      "composefile": "/container-station/v3/templates/compose/perplexica/docker-compose.yaml",
+      "env": [
+        {
+          "name": "HTTP_PORT",
+          "label": "HTTP port (optional)",
+          "description": "HTTP web port for Perplexica Application.",
+          "port": true
+        },
+        {
+          "name": "SHARE_FOLDER",
+          "label": "Share folder",
+          "description": "Select share folder for Perplexica output.",
+          "folder": true
+        }
+      ],
+      "default_web_port": {
+          "service": "perplexica",
+          "container_port": 3000
+      },
+      "mounts": [
+        {
+          "env_name": "SHARE_FOLDER",
+          "owner_uid": 1000,
+          "owner_gid": 1000,
+          "permissions": "rwx"
+        }
+      ],
+      "notice": "Ensure to enter different numbers for HTTP port.",
+      "requirements": {
+        "os": [
+          "QTS",
+          "QTS_HERO"
+        ],
+        "cs_version": "3.1.4"
+      }
+    },
+    {
+      "type": 3,
+      "title": "Tabby",
+      "sub_title": "0.32.0",
+      "description": "A self-hosted AI coding assistant offering an open-source alternative to GitHub Copilot with code completion and suggestions.",
+      "name": "compose-tabby",
+      "version": "0.32.0",
+      "location": "https://github.com/TabbyML/tabby",
+      "platform": "linux/amd64",
+      "coming_soon": true,
+      "categories": [
+        "llmCustom"
+      ],
+      "composefile": "/container-station/v3/templates/compose/tabby/docker-compose.yaml",
+      "env": [
+        {
+          "name": "HTTP_PORT",
+          "label": "HTTP port (optional)",
+          "description": "HTTP web port for Tabby Application.",
+          "port": true
+        },
+        {
+          "name": "SHARE_FOLDER",
+          "label": "Share folder",
+          "description": "Select share folder for Tabby output.",
+          "folder": true
+        }
+      ],
+      "gpu_setting": {
+        "driver": "nvidia",
+        "capabilities": ["gpu"],
+        "gpu_selector": "single"
+      },
+      "default_web_port": {
+        "service": "tabby",
+        "container_port": 8080
+      },
+      "mounts": [
+        {
+          "env_name": "SHARE_FOLDER",
+          "owner_uid": 1000,
+          "owner_gid": 1000,
+          "permissions": "rwx"
+        }
+      ],
+      "notice": "Ensure to enter different numbers for HTTP port.",
+      "requirements": {
+        "os": [
+          "QTS",
+          "QTS_HERO"
+        ],
+        "cs_version": "3.2.0"
+      }
+    },
+    {
+      "type": 3,
+      "title": "RVC-WebUI",
+      "sub_title": "2.2.231006",
+      "description": "An AI-powered real-time voice conversion tool that supports voice cloning and training custom voice models.",
+      "name": "compose-rvc-webui",
+      "version": "2.2.231006",
+      "location": "https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI",
+      "platform": "linux/amd64",
+      "categories": [
+        "speechAI"
+      ],
+      "composefile": "/container-station/v3/templates/compose/rvc-webui/docker-compose.yaml",
+      "env": [
+        {
+          "name": "HTTP_PORT",
+          "label": "HTTP port (optional)",
+          "description": "HTTP web port for RVC-WebUI Application.",
+          "port": true
+        },
+        {
+          "name": "SHARE_FOLDER",
+          "label": "Share folder",
+          "description": "Select share folder for RVC-WebUI output.",
+          "folder": true
+        }
+      ],
+      "gpu_setting": {
+        "driver": "nvidia",
+        "capabilities": ["gpu"],
+        "gpu_selector": "single"
+      },
+      "default_web_port": {
+        "service": "rvc",
+        "container_port": 7865
+      },
+      "mounts": [
+        {
+          "env_name": "SHARE_FOLDER",
+          "owner_uid": 1000,
+          "owner_gid": 1000,
+          "permissions": "rwx"
+        }
+      ],
+      "notice": "Ensure to enter different numbers for HTTP port.",
+      "requirements": {
+        "os": [
+          "QTS",
+          "QTS_HERO"
+        ],
+        "cs_version": "3.1.4"
+      }
+    },
+    {
+      "type": 3,
+      "title": "Dify",
+      "sub_title": "1.12.1",
+      "description": "An LLM application development platform providing visual workflow orchestration, RAG engine, and agent-building capabilities.",
+      "name": "compose-dify",
+      "version": "1.12.1",
+      "location": "https://github.com/langgenius/dify",
+      "platform": "linux/amd64",
+      "coming_soon": true,
+      "categories": [
+        "llmCustom"
+      ],
+      "requirements": {
+        "os": [
+          "QTS",
+          "QTS_HERO"
+        ],
+        "cs_version": "3.1.4"
+      }
+    },
+    {
+      "type": 3,
+      "title": "OpenHands",
+      "sub_title": "1.4.0",
+      "description": "An AI-powered software development agent platform that enables autonomous coding, debugging, and tool creation through a web interface, with support for connecting to local LLMs like Ollama.",
+      "name": "compose-openhands",
+      "version": "1.4.0",
+      "location": "https://github.com/OpenHands/OpenHands",
+      "platform": "linux/amd64",
+      "categories": [
+        "conversationalAI"
+      ],
+      "composefile": "/container-station/v3/templates/compose/openhands/docker-compose.yaml",
+      "env": [
+        {
+          "name": "HTTP_PORT",
+          "label": "HTTP port (optional)",
+          "description": "HTTP web port for OpenHands Application.",
+          "port": true
+        },
+        {
+          "name": "SHARE_FOLDER",
+          "label": "Share folder",
+          "description": "Select share folder for OpenHands output.",
+          "folder": true
+        }
+      ],
+      "default_web_port": {
+        "service": "openhands",
+        "container_port": 3000
+      },
+      "mounts": [
+        {
+          "env_name": "SHARE_FOLDER",
+          "owner_uid": 1001,
+          "owner_gid": 1001,
+          "permissions": "rwx"
+        }
+      ],
+      "notice": "Ensure to enter different numbers for HTTP ports.",
+      "requirements": {
+        "os": [
+          "QTS",
+          "QTS_HERO"
+        ],
+        "cs_version": "3.1.4"
+      }
+    },
+    {
+      "type": 3,
+      "title": "OpenClaw",
+      "description": "A self-hosted open-source personal AI assistant that integrates with multiple messaging platforms (WhatsApp, Telegram, Discord, Slack, iMessage, etc.) and supports various LLM providers.",
+      "name": "compose-openclaw",
+      "platform": "linux/amd64",
+      "coming_soon": true,
+      "categories": [
+        "conversationalAI"
+      ],
+      "requirements": {
+        "os": [
+          "QTS",
+          "QTS_HERO"
+        ],
+        "cs_version": "3.1.3"
+      }
+    }
+  ]
+}

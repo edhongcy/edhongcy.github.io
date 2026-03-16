@@ -1,0 +1,26 @@
+
+services:
+  stable-diffusion-webui:
+    image: ghcr.io/jim60105/stable-diffusion-webui:v1.10.1
+    command: --api --no-half-vae --allow-code --xformers --enable-insecure-extension-access
+    volumes:
+      - cache:/.cache
+      - repositories:/app/repositories
+      - ${SHARE_FOLDER}/stable-diffusion-webui/data:/data
+    ports:
+      - ${HTTP_PORT}:7860
+    environment:
+      - SD_WEBUI_CACHE_FILE=/.cache/cache.json
+      - SD_WEBUI_CACHE_DIR=/.cache
+      - STABLE_DIFFUSION_REPO=https://github.com/w-e-w/stablediffusion.git
+    tmpfs:
+      - /tmp
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices: []
+
+volumes:
+  cache:
+  repositories:
