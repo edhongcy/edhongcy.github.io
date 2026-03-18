@@ -6,12 +6,11 @@ services:
     networks:
       - ai-net
     volumes:
-      - ${SHARE_FOLDER}/perplexica/data:/home/perplexica/data
+      - perplexica-data:/home/perplexica/data
     restart: unless-stopped
 
 volumes:
-  data:
-    name: 'perplexica-data'
+  perplexica-data:
 
 networks:
   ai-net:

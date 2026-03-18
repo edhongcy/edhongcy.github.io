@@ -7,10 +7,10 @@ services:
     restart: unless-stopped
     # Required for PyTorch shared memory usage, especially for tensor parallelism
     ipc: host 
-      # ports:
+    # ports:
       # Exposes the vLLM API server on port 8000
       # - "8000:8000"
-      # environment:
+    # environment:
       # Specify your model name from Hugging Face (e.g., "mistralai/Mistral-7B-Instruct-v0.2")
       # - MODEL_NAME=mistralai/Mistral-7B-Instruct-v0.2
       # Optional: Add your Hugging Face token if needed

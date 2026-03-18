@@ -612,7 +612,7 @@
       "name": "compose-perplexica",
       "version": "1.12.0",
       "location": "https://hub.docker.com/r/itzcrazykns1337/perplexica",
-      "platform": "linux/arm64",
+      "platform": "linux/amd64",
       "categories": [
         "conversationalAI"
       ],
@@ -623,26 +623,12 @@
           "label": "HTTP port (optional)",
           "description": "HTTP web port for Perplexica Application.",
           "port": true
-        },
-        {
-          "name": "SHARE_FOLDER",
-          "label": "Share folder",
-          "description": "Select share folder for Perplexica output.",
-          "folder": true
         }
       ],
       "default_web_port": {
           "service": "perplexica",
           "container_port": 3000
       },
-      "mounts": [
-        {
-          "env_name": "SHARE_FOLDER",
-          "owner_uid": 1000,
-          "owner_gid": 1000,
-          "permissions": "rwx"
-        }
-      ],
       "notice": "Ensure to enter different numbers for HTTP port.",
       "requirements": {
         "os": [
