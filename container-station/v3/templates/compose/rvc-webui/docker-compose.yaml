@@ -1,6 +1,7 @@
 services:
   rvc:
     image: edhongcy/rvc:2.2.231006 
+    restart: unless-stopped
     volumes:
       - ${SHARE_FOLDER}/rvc/weights:/app/assets/weights
       - ${SHARE_FOLDER}/rvc/opt:/app/opt

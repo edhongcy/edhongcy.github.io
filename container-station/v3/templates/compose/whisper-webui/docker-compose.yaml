@@ -6,6 +6,7 @@ services:
       - ${SHARE_FOLDER}/whisper-webui/outputs:/Whisper-WebUI/outputs
     ports:
       - ${HTTP_PORT}:7860
+    restart: unless-stopped
     stdin_open: true
     tty: true
     entrypoint: ["python", "app.py", "--server_port", "7860", "--server_name", "0.0.0.0",]

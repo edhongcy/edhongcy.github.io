@@ -15,10 +15,10 @@ services:
       # - MODEL_NAME=mistralai/Mistral-7B-Instruct-v0.2
       # Optional: Add your Hugging Face token if needed
       # - HUGGING_FACE_HUB_TOKEN=<your_hf_token>
-    command:
+    command: --model ${VLLM_MODEL}
       # Pass vLLM arguments to the container command
-      - "--model"
-      - "baidu/ERNIE-4.5-0.3B-PT"
+      # - "--model"
+      # - "baidu/ERNIE-4.5-0.3B-PT"
       # Example: specify a GPU memory utilization limit (e.g., 0.9 for 90%)
       # - "--gpu-memory-utilization"
       # - "0.9"

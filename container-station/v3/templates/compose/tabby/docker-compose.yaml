@@ -4,7 +4,7 @@ services:
     restart: always
     volumes:
       - ${SHARE_FOLDER}/tabby/data:/data
-    command: serve --model StarCoder2-3B --chat-model Qwen2.5-Coder-1.5B-Instruct --device cuda
+    command: serve --model ${CODE_MODEL} --chat-model ${CHAT_MODEL} --device cuda
     ports:
       - ${HTTP_PORT}:8080
     deploy:

@@ -9,8 +9,8 @@
       "name": "compose-vllm",
       "version": "0.16.0",
       "location": "https://github.com/vllm-project/vllm",
+      "logo": "/container-station/v3/templates/icon/vllm.png",
       "platform": "linux/amd64",
-      "coming_soon": true,
       "categories": [
         "llmInference"
       ],
@@ -19,8 +19,14 @@
         {
           "name": "SHARE_FOLDER",
           "label": "Share folder",
-          "description": "Select share folder for vLLM output.",
+          "description": "Select a share folder for vLLM model storage.",
           "folder": true
+        },
+        {
+          "name": "VLLM_MODEL",
+          "label": "vLLM Model",
+          "default": "Qwen/Qwen2.5-1.5B-Instruct",
+          "textbox": true
         }
       ],
       "network_setting": {
@@ -45,7 +51,7 @@
           "QTS", 
           "QTS_HERO"
         ],
-        "cs_version": "3.2.0"
+        "cs_version": "3.1.4"
       }
     },
     {
@@ -97,13 +103,14 @@
         {
           "name": "HTTP_PORT",
           "label": "HTTP port (optional)",
-          "description": "HTTP web port for Anything LLM Application.",
-          "port": true
+          "description": "HTTP web port for the Anything LLM application.",
+          "port": true,
+          "notice": "Ensure you enter different numbers for the HTTP port."
         },
         {
           "name": "SHARE_FOLDER",
           "label": "Share folder",
-          "description": "Select share folder for Anything LLM output.",
+          "description": "Select a share folder for Anything LLM output.",
           "folder": true
         }
       ],
@@ -119,7 +126,6 @@
           "permissions": "rwx"
         }
       ],
-      "notice": "Ensure to enter different numbers for HTTP port.",
       "requirements": {
         "os": [
           "QTS",
@@ -146,13 +152,14 @@
         {
           "name": "HTTP_PORT",
           "label": "HTTP port (optional)",
-          "description": "HTTP web port for Anything LLM Application.",
-          "port": true
+          "description": "HTTP web port for the Anything LLM application.",
+          "port": true,
+          "notice": "Ensure you enter different numbers for the HTTP port."
         },
         {
           "name": "SHARE_FOLDER",
           "label": "Share folder",
-          "description": "Select share folder for Anything LLM output.",
+          "description": "Select a share folder for Anything LLM output.",
           "folder": true
         }
       ],
@@ -168,7 +175,6 @@
           "permissions": "rwx"
         }
       ],
-      "notice": "Ensure to enter different numbers for HTTP port.",
       "requirements": {
         "os": [
           "QTS",
@@ -195,15 +201,15 @@
         {
           "name": "HTTP_PORT",
           "label": "HTTP port (optional)",
-          "description": "HTTP web port for Open WebUI Application.",
-          "port": true
+          "description": "HTTP web port for the Open WebUI application.",
+          "port": true,
+          "notice": "Ensure you enter different numbers for the HTTP port."
         }
       ],
       "default_web_port": {
         "service": "open-webui",
         "container_port": 8080
       },
-      "notice": "Ensure to enter different numbers for HTTP port.",
       "requirements": {
         "os": [
           "QTS",
@@ -230,15 +236,15 @@
         {
           "name": "HTTP_PORT",
           "label": "HTTP port (optional)",
-          "description": "HTTP web port for Open WebUI Application.",
-          "port": true
+          "description": "HTTP web port for the Open WebUI application.",
+          "port": true,
+          "notice": "Ensure you enter different numbers for the HTTP port."
         }
       ],
       "default_web_port": {
         "service": "open-webui",
         "container_port": 8080
       },
-      "notice": "Ensure to enter different numbers for HTTP port.",
       "requirements": {
         "os": [
           "QTS",
@@ -251,7 +257,7 @@
       "type": 3,
       "title": "Stable Diffusion",
       "sub_title": "1.10.1",
-      "description": "A browser interface based on Gradio library for Stable Diffusion.",
+      "description": "A browser interface based on the Gradio library for Stable Diffusion.",
       "name": "compose-stable-diffusion-webui",
       "version": "1.10.1",
       "logo": "/container-station/v3/templates/icon/stable-diffusion.png",
@@ -265,13 +271,14 @@
         {
           "name": "HTTP_PORT",
           "label": "HTTP port (optional)",
-          "description": "HTTP web port for Stable Diffusion Application.",
-          "port": true
+          "description": "HTTP web port for the Stable Diffusion application.",
+          "port": true,
+          "notice": "Ensure you enter different numbers for the HTTP port."
         },
         {
           "name": "SHARE_FOLDER",
           "label": "Share folder",
-          "description": "Select share folder for Stable Diffusion output.",
+          "description": "Select a share folder for Stable Diffusion output.",
           "folder": true
         }
       ],
@@ -297,7 +304,6 @@
         "service": "stable-diffusion-webui",
         "container_port": 7860
       },
-      "notice": "Ensure to enter different numbers for HTTP port.",
       "requirements": {
         "os": [
           "QTS",
@@ -324,13 +330,14 @@
         {
           "name": "HTTP_PORT",
           "label": "HTTP port (optional)",
-          "description": "HTTP web port for OpenAI Whisper Application.",
-          "port": true
+          "description": "HTTP web port for the OpenAI Whisper application.",
+          "port": true,
+          "notice": "Ensure you enter different numbers for the HTTP port."
         },
         {
           "name": "SHARE_FOLDER",
           "label": "Share folder",
-          "description": "Select share folder for OpenAI Whisper output.",
+          "description": "Select a share folder for OpenAI Whisper output.",
           "folder": true
         }
       ],
@@ -351,7 +358,6 @@
           "permissions": "rwx"
         }
       ],
-      "notice": "Ensure to enter different numbers for HTTP port.",
       "requirements": {
         "os": [
           "QTS",
@@ -380,7 +386,7 @@
     },
     {
       "type": 3,
-      "title": "Comfyui",
+      "title": "ComfyUI",
       "sub_title": "cu128-megapak",
       "description": "A powerful, node-based visual interface for efficient and precise AI image generation.",
       "name": "compose-comfyui",
@@ -396,13 +402,14 @@
         {
           "name": "HTTP_PORT",
           "label": "HTTP port (optional)",
-          "description": "HTTP web port for Comfyui Application.",
-          "port": true
+          "description": "HTTP web port for the ComfyUI application.",
+          "port": true,
+          "notice": "Ensure you enter different numbers for the HTTP port."
         },
         {
           "name": "SHARE_FOLDER",
           "label": "Share folder",
-          "description": "Select share folder for Comfyui output.",
+          "description": "Select a share folder for ComfyUI output.",
           "folder": true
         }
       ],
@@ -423,7 +430,6 @@
           "permissions": "rwx"
         }
       ],
-      "notice": "Ensure to enter different numbers for HTTP port.",
       "requirements": {
         "os": [
           "QTS",
@@ -469,8 +475,13 @@
         {
           "name": "SHARE_FOLDER",
           "label": "Share folder",
-          "description": "Select share folder for n8n output.",
+          "description": "Select a share folder for n8n output.",
           "folder": true
+        },
+        {
+          "name": "TZ",
+          "label": "Time zone",
+          "default": "Asia/Taipei"
         }
       ],
       "mounts": [
@@ -483,7 +494,8 @@
       ],
       "network_setting": {
         "mode": "bridge",
-        "static_ip": true
+        "static_ip": true,
+        "static_ip_locked": true
       },
       "default_web_port": {
         "service": "n8n",
@@ -501,7 +513,7 @@
       "type": 3,
       "title": "Llama Factory",
       "sub_title": "0.9.4",
-      "description": "Fine-tune and customize Large Language Models to adapt them for your specific tasks and datasets.",
+      "description": "Fine-tune and customize large language models to adapt them for your specific tasks and datasets.",
       "name": "compose-llama-factory",
       "version": "0.9.4",
       "logo": "/container-station/v3/templates/icon/llama-factory.png",
@@ -515,13 +527,14 @@
         {
           "name": "HTTP_PORT",
           "label": "HTTP port (optional)",
-          "description": "HTTP web port for Llama Factory Application.",
-          "port": true
+          "description": "HTTP web port for the Llama Factory application.",
+          "port": true,
+          "notice": "Ensure you enter different numbers for the HTTP port."
         },
         {
           "name": "SHARE_FOLDER",
           "label": "Share folder",
-          "description": "Select share folder for Llama Factory output.",
+          "description": "Select a share folder for Llama Factory output.",
           "folder": true
         }
       ],
@@ -542,7 +555,6 @@
           "permissions": "rwx"
         }
       ],
-      "notice": "Ensure to enter different numbers for HTTP port.",
       "requirements": {
         "os": [
           "QTS",
@@ -559,6 +571,7 @@
       "name": "compose-immich",
       "version": "2.5.2",
       "location": "https://github.com/immich-app/immich",
+      "logo": "/container-station/v3/templates/icon/immich.png",
       "platform": "linux/amd64",
       "categories": [
         "visualAI"
@@ -568,13 +581,14 @@
         {
           "name": "HTTP_PORT",
           "label": "HTTP port (optional)",
-          "description": "HTTP web port for Immich Application.",
-          "port": true
+          "description": "HTTP web port for the Immich application.",
+          "port": true,
+          "notice": "Ensure you enter different numbers for the HTTP port."
         },
         {
           "name": "SHARE_FOLDER",
           "label": "Share folder",
-          "description": "Select share folder for Immich output.",
+          "description": "Select a share folder for Immich output.",
           "folder": true
         }
       ],
@@ -595,7 +609,6 @@
           "permissions": "rwx"
         }
       ],
-      "notice": "Ensure to enter different numbers for HTTP port.",
       "requirements": {
         "os": [
           "QTS",
@@ -612,6 +625,7 @@
       "name": "compose-perplexica",
       "version": "1.12.0",
       "location": "https://hub.docker.com/r/itzcrazykns1337/perplexica",
+      "logo": "/container-station/v3/templates/icon/perplexica.png",
       "platform": "linux/amd64",
       "categories": [
         "conversationalAI"
@@ -621,15 +635,15 @@
         {
           "name": "HTTP_PORT",
           "label": "HTTP port (optional)",
-          "description": "HTTP web port for Perplexica Application.",
-          "port": true
+          "description": "HTTP web port for the Perplexica application.",
+          "port": true,
+          "notice": "Ensure you enter different numbers for the HTTP port."
         }
       ],
       "default_web_port": {
           "service": "perplexica",
           "container_port": 3000
       },
-      "notice": "Ensure to enter different numbers for HTTP port.",
       "requirements": {
         "os": [
           "QTS",
@@ -646,8 +660,8 @@
       "name": "compose-tabby",
       "version": "0.32.0",
       "location": "https://github.com/TabbyML/tabby",
+      "logo": "/container-station/v3/templates/icon/tabby.png",
       "platform": "linux/amd64",
-      "coming_soon": true,
       "categories": [
         "llmCustom"
       ],
@@ -656,14 +670,89 @@
         {
           "name": "HTTP_PORT",
           "label": "HTTP port (optional)",
-          "description": "HTTP web port for Tabby Application.",
-          "port": true
+          "description": "HTTP web port for the Tabby application.",
+          "port": true,
+          "notice": "Ensure you enter different numbers for the HTTP port."
         },
         {
           "name": "SHARE_FOLDER",
           "label": "Share folder",
-          "description": "Select share folder for Tabby output.",
+          "description": "Select a share folder for Tabby output.",
           "folder": true
+        },
+        {
+          "name": "CODE_MODEL",
+          "label": "Code Completion Model",
+          "description": "Select a code completion model based on your GPU memory.",
+          "select": [
+            {
+              "text": "StarCoder-1B",
+              "value": "StarCoder-1B",
+              "default": true
+            },
+            {
+              "text": "Qwen2.5-Coder-1.5B",
+              "value": "Qwen2.5-Coder-1.5B",
+              "default": false
+            },
+            {
+              "text": "DeepSeekCoder-1.3B",
+              "value": "DeepSeekCoder-1.3B",
+              "default": false
+            },
+            {
+              "text": "CodeGemma-2B",
+              "value": "CodeGemma-2B",
+              "default": false
+            },
+            {
+              "text": "StarCoder-3B",
+              "value": "StarCoder-3B",
+              "default": false
+            },
+            {
+              "text": "Qwen2.5-Coder-3B",
+              "value": "Qwen2.5-Coder-3B",
+              "default": false
+            },
+            {
+              "text": "StarCoder-7B",
+              "value": "StarCoder-7B",
+              "default": false
+            },
+            {
+              "text": "CodeLlama-7B",
+              "value": "CodeLlama-7B",
+              "default": false
+            },
+            {
+              "text": "Qwen2.5-Coder-7B",
+              "value": "Qwen2.5-Coder-7B",
+              "default": false
+            }
+          ]
+        },
+        {
+          "name": "CHAT_MODEL",
+          "label": "Chat Model",
+          "description": "Select a chat model for interactive code assistance.",
+          "select": [
+            {
+              "text": "Qwen2.5-Coder-1.5B-Instruct",
+              "value": "Qwen2.5-Coder-1.5B-Instruct",
+              "default": true
+            },
+            {
+              "text": "Qwen2.5-Coder-3B-Instruct",
+              "value": "Qwen2.5-Coder-3B-Instruct",
+              "default": false
+            },
+            {
+              "text": "Qwen2.5-Coder-7B-Instruct",
+              "value": "Qwen2.5-Coder-7B-Instruct",
+              "default": false
+            }
+          ]
         }
       ],
       "gpu_setting": {
@@ -683,13 +772,12 @@
           "permissions": "rwx"
         }
       ],
-      "notice": "Ensure to enter different numbers for HTTP port.",
       "requirements": {
         "os": [
           "QTS",
           "QTS_HERO"
         ],
-        "cs_version": "3.2.0"
+        "cs_version": "3.1.4"
       }
     },
     {
@@ -700,6 +788,7 @@
       "name": "compose-rvc-webui",
       "version": "2.2.231006",
       "location": "https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI",
+      "logo": "/container-station/v3/templates/icon/rvc-webui.png",
       "platform": "linux/amd64",
       "categories": [
         "speechAI"
@@ -709,13 +798,14 @@
         {
           "name": "HTTP_PORT",
           "label": "HTTP port (optional)",
-          "description": "HTTP web port for RVC-WebUI Application.",
-          "port": true
+          "description": "HTTP web port for the RVC-WebUI application.",
+          "port": true,
+          "notice": "Ensure you enter different numbers for the HTTP port."
         },
         {
           "name": "SHARE_FOLDER",
           "label": "Share folder",
-          "description": "Select share folder for RVC-WebUI output.",
+          "description": "Select a share folder for RVC-WebUI output.",
           "folder": true
         }
       ],
@@ -736,7 +826,6 @@
           "permissions": "rwx"
         }
       ],
-      "notice": "Ensure to enter different numbers for HTTP port.",
       "requirements": {
         "os": [
           "QTS",
@@ -753,6 +842,7 @@
       "name": "compose-dify",
       "version": "1.12.1",
       "location": "https://github.com/langgenius/dify",
+      "logo": "/container-station/v3/templates/icon/dify.png",
       "platform": "linux/amd64",
       "coming_soon": true,
       "categories": [
@@ -774,6 +864,7 @@
       "name": "compose-openhands",
       "version": "1.4.0",
       "location": "https://github.com/OpenHands/OpenHands",
+      "logo": "/container-station/v3/templates/icon/openhands.png",
       "platform": "linux/amd64",
       "categories": [
         "conversationalAI"
@@ -783,13 +874,14 @@
         {
           "name": "HTTP_PORT",
           "label": "HTTP port (optional)",
-          "description": "HTTP web port for OpenHands Application.",
-          "port": true
+          "description": "HTTP web port for the OpenHands application.",
+          "port": true,
+          "notice": "Ensure you enter different numbers for the HTTP port."
         },
         {
           "name": "SHARE_FOLDER",
           "label": "Share folder",
-          "description": "Select share folder for OpenHands output.",
+          "description": "Select a share folder for OpenHands output.",
           "folder": true
         }
       ],
@@ -805,7 +897,6 @@
           "permissions": "rwx"
         }
       ],
-      "notice": "Ensure to enter different numbers for HTTP ports.",
       "requirements": {
         "os": [
           "QTS",
@@ -820,6 +911,7 @@
       "description": "A self-hosted open-source personal AI assistant that integrates with multiple messaging platforms (WhatsApp, Telegram, Discord, Slack, iMessage, etc.) and supports various LLM providers.",
       "name": "compose-openclaw",
       "platform": "linux/amd64",
+      "logo": "/container-station/v3/templates/icon/openclaw.png",
       "coming_soon": true,
       "categories": [
         "conversationalAI"

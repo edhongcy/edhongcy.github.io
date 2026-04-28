@@ -1,6 +1,7 @@
 services:
   comfyui:
     image: yanwk/comfyui-boot:cu128-megapak-20260119
+    restart: unless-stopped
     stdin_open: true
     tty: true
     environment:
